@@ -1,5 +1,7 @@
 package com.framework.tests;
 
+import com.framework.utils.DataProviderUtil;
+import org.testng.annotations.DataProvider;
 import com.framework.base.BaseTest;
 import com.framework.pages.LoginPage;
 import com.framework.utils.ConfigReader;
@@ -32,5 +34,27 @@ public class LoginTest extends BaseTest {
                 .login(ConfigReader.get("invalid.username"), ConfigReader.get("invalid.password"));
 
         Assert.assertTrue(loginPage.isErrorDisplayed(), "Error message not displayed");
+    }
+
+    @Test(dataProvider = "loginData", description = "Data-Driven Login Test")
+    @Description("Login with multiple users from CSV")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testLoginWithMultipleUsers(String username, String password, boolean shouldPass) {
+        LoginPage loginPage = new LoginPage(getDriver());
+        loginPage.open(ConfigReader.get("base.url"))
+                .login(username, password);
+
+        if (shouldPass) {
+            Assert.assertTrue(loginPage.getCurrentUrl().contains("inventory.html"),
+                    "Login should pass for: " + username);
+        } else {
+            Assert.assertTrue(loginPage.isErrorDisplayed(),
+                    "Error should show for: " + username);
+        }
+    }
+
+    @DataProvider(name = "loginData")
+    public Object[][] loginData() {
+        return DataProviderUtil.getLoginData();
     }
 }

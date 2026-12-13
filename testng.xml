@@ -3,9 +3,10 @@
     <listeners>
         <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
     </listeners>
-    <test name="Login Tests">
+    <test name="All Tests">
         <classes>
             <class name="com.framework.tests.LoginTest"/>
+            <class name="com.framework.tests.InventoryTest"/>
         </classes>
     </test>
 </suite>
